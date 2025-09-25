@@ -1,25 +1,36 @@
 import 'package:equatable/equatable.dart';
 
-
 class LikeState extends Equatable {
-  final String? errorSave, errorUnsave;
+  final Map<int, bool> likedProducts; // productId -> isLiked
+  final String? errorSave;
+  final String? errorUnsave;
 
+  const LikeState({
+    required this.likedProducts,
+    this.errorSave,
+    this.errorUnsave,
+  });
 
-  const LikeState({required this.errorSave, required this.errorUnsave});
-
-  factory LikeState.initial() => LikeState(
-    errorSave: null,
-    errorUnsave: null,
-  );
+  factory LikeState.initial() {
+    return const LikeState(
+      likedProducts: {},
+      errorSave: null,
+      errorUnsave: null,
+    );
+  }
 
   LikeState copyWith({
+    Map<int, bool>? likedProducts,
     String? errorSave,
     String? errorUnsave,
-  }) => LikeState(
-    errorSave: errorSave ?? this.errorSave,
-    errorUnsave: errorUnsave ?? this.errorUnsave,
-  );
+  }) {
+    return LikeState(
+      likedProducts: likedProducts ?? this.likedProducts,
+      errorSave: errorSave,
+      errorUnsave: errorUnsave,
+    );
+  }
 
   @override
-  List<Object?> get props => [errorSave,errorUnsave];
+  List<Object?> get props => [likedProducts, errorSave, errorUnsave];
 }

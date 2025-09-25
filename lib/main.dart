@@ -53,10 +53,10 @@ class MyApp extends StatelessWidget {
           RepositoryProvider(create: (context) => UserRepositories(client: context.read())),
           RepositoryProvider(create: (context) => NotificationsRepositories(client: context.read())),
           RepositoryProvider(create: (context) => ReviewsRepositories(client: context.read())),
-          RepositoryProvider(create: (context) => CartRepository(client: context.read())),
+          RepositoryProvider(create: (context) => CartRepository(client: context.read()),),
           // cubitlar
           BlocProvider(create: (context) => LikeCubit(userRepo: context.read())),
-          BlocProvider(create: (context) => CartCubit(repository: context.read())),
+          BlocProvider(create: (context) => MyCartCubit(cartRepo: context.read())),
         ],
         child: ChangeNotifierProvider(
           create: (context) => AppThemeViewModel(),

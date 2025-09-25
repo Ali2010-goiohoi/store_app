@@ -14,6 +14,7 @@ class CustomTextField extends StatelessWidget {
     this.maxLine = 1,
     required this.validator,
     this.success = false,
+    this.autoValidate = AutovalidateMode.onUserInteraction,
   });
 
   final TextEditingController controller;
@@ -21,20 +22,21 @@ class CustomTextField extends StatelessWidget {
   final int maxLine;
   final String? Function(String?) validator;
   final bool success;
+  final AutovalidateMode autoValidate;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title,
           style: AppStyles.w500s16.copyWith(height: 0.3),
         ),
+        SizedBox(height: 10.h),
         TextFormField(
           validator: validator,
-          autovalidateMode: AutovalidateMode.always,
+          autovalidateMode: autoValidate,
           controller: controller,
           style: AppStyles.w500s16,
           maxLines: maxLine,
@@ -63,13 +65,13 @@ class CustomTextField extends StatelessWidget {
             ),
             hintText: hint,
             hintStyle: AppStyles.w400s16.copyWith(color: AppColors.black.withValues(alpha: 0.5)),
-            suffixIcon: IconButton(
-              onPressed: () {
-                
-              },
-              icon: success
-                  ? SvgPicture.asset(AppSvgs.correct)
-                  : SvgPicture.asset(AppSvgs.warningCircle),
+            suffixIcon: Padding(
+              padding: EdgeInsets.all(12.w),
+              child: SvgPicture.asset(
+                success ? AppSvgs.correct : AppSvgs.warningCircle,
+                height: 20.w,
+                width: 20.w,
+              ),
             ),
           ),
         ),

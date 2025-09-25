@@ -231,15 +231,31 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 title: "Add to Cart",
                 width: 240,
                 height: 54,
-                onPressed: () {
-                  context.read<CartCubit>().addProduct(
-                    state.detail.id,
-                    1,
-                    quantity: 1,
+                onPressed: () async {
+                  // Misol uchun birinchi size id sini olamiz
+                  final selectedSizeId = state.detail.productSizes.first.id;
+
+                  // MyCartCubit orqali item qo'shish
+                  final cartCubit = context.read<MyCartCubit>();
+                  await cartCubit.addItem(
+                    productId: state.detail.id,
+                    sizeId: selectedSizeId,
                   );
 
+                  // SnackBar bilan bildirish
+                  final error = cartCubit.state.errorMessage;
+                  if (error != null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Error: $error")),
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text("Added to cart")),
+                    );
+                  }
                 },
               ),
+
 
 
             ],

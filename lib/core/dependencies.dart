@@ -38,5 +38,4 @@ final repositoryProvider = [
   RepositoryProvider(create: (context) => NotificationsRepositories(client: context.read())),
   RepositoryProvider(create: (context) => ReviewsRepositories(client: context.read())),
   RepositoryProvider(create: (context) => CartRepository(client: context.read())),
-
 ];

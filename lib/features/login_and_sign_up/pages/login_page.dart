@@ -62,7 +62,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
             Form(
               key: formKey,
-              autovalidateMode: AutovalidateMode.always,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Column(
                 spacing: 16.h,
                 children: [

@@ -1,35 +1,37 @@
 import '../../core/client.dart';
-import '../models/cart/add_cart_Item_request_model.dart';
+import '../../core/utils/result.dart';
 import '../models/cart/cart_model.dart';
 
 class CartRepository {
-  final ApiClient client;
-  CartRepository({required this.client});
+  final ApiClient _client;
 
-  Future<Cart> fetchCart() async {
-    final result = await client.get<Map<String, dynamic>>('/my-cart/my-cart-items');
-    return result.fold(
-          (error) => throw error,
-          (data) => Cart.fromJson(data),
+  CartRepository({required ApiClient client}) : _client = client;
+
+  Future<Result<CartModel>> getCartItems() async {
+    final response = await _client.get<Map<String, dynamic>>("/my-cart/my-cart-items");
+    return response.fold(
+          (error) => Result.error(error),
+          (data) => Result.ok(CartModel.fromJson(data)),
     );
   }
 
-  Future<void> deleteCartItem(int id) async {
-    final result = await client.delete('/my-cart/delete/$id');
-    return result.fold(
-          (error) => throw error,
-          (_) => null,
+  Future<Result<bool>> addItem({required int productId, required int sizeId}) async {
+    final data = {
+      "productId": productId,
+      "sizeId": sizeId,
+    };
+    final response = await _client.post("/my-cart/add-item", data: data); // body -> data
+    return response.fold(
+          (error) => Result.error(error),
+          (val) => Result.ok(true),
     );
   }
 
-  Future<Cart> addCartItem(AddCartItemRequest request) async {
-    final result = await client.post<Map<String, dynamic>>(
-      '/api/v1/my-cart/add-item',
-      data: request.toJson(),
-    );
-    return result.fold(
-          (error) => throw error,
-          (data) => Cart.fromJson(data),
+  Future<Result<bool>> deleteItem({required int id}) async {
+    final response = await _client.delete("/my-cart/delete/$id");
+    return response.fold(
+          (error) => Result.error(error),
+          (val) => Result.ok(true),
     );
   }
 }

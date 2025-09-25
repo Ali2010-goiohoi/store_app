@@ -10,15 +10,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({
     super.key,
     required this.title,
-    this.onPressed = _defaultPressed,
+    this.onPressed,
     this.action = true,
     required this.active,
   });
 
-  static void _defaultPressed() {}
-
   final String title;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool action;
   final int active;
 
@@ -29,7 +27,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leadingWidth: 75,
       leading: Center(
         child: IconButton(
-          onPressed: onPressed,
+          onPressed: onPressed ??
+                  () async {
+                final popped = await Navigator.maybePop(context);
+                if (!popped) {
+                  // agar pop bo‘lmasa, home page ga qaytaramiz
+                  context.go(Routers.home);
+                }
+              },
           icon: SvgPicture.asset(AppSvgs.backArrow),
         ),
       ),
@@ -40,14 +45,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       actions: action
           ? [
-              IconButton(
-                onPressed: () {
-                  context.push(Routers.notifications, extra: {"index": active});
-                },
-                icon: SvgPicture.asset(AppSvgs.bell),
-              ),
-              SizedBox(width: 25.w),
-            ]
+        IconButton(
+          onPressed: () {
+            context.push(Routers.notifications, extra: {"index": active});
+          },
+          icon: SvgPicture.asset(AppSvgs.bell),
+        ),
+        SizedBox(width: 25.w),
+      ]
           : [],
     );
   }

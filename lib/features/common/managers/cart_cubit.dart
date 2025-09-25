@@ -1,45 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../data/models/cart/add_cart_Item_request_model.dart';
 import '../../../data/repositories/cart_repository.dart';
 import 'cart_state.dart';
 
-class CartCubit extends Cubit<CartState> {
-  final CartRepository repository;
-  CartCubit({required this.repository}) : super(CartState());
+class MyCartCubit extends Cubit<MyCartState> {
+  final CartRepository _cartRepo;
 
-  /// 🔹 Savatni yuklash
-  Future<void> loadCart() async {
+  MyCartCubit({required CartRepository cartRepo})
+      : _cartRepo = cartRepo,
+        super(MyCartState.initial()) {
+    fetchCartItems();
+  }
+
+
+  Future<void> fetchCartItems() async {
     emit(state.copyWith(loading: true));
-    try {
-      final cart = await repository.fetchCart();
-      emit(CartState(cart: cart));
-    } catch (e) {
-      emit(CartState(error: e.toString()));
-    }
+    final result = await _cartRepo.getCartItems();
+
+    result.fold(
+          (error) => emit(
+          state.copyWith(errorMessage: error.toString(), loading: false)), // Exception -> String
+          (cart) => emit(state.copyWith(cart: cart, loading: false)),
+    );
   }
 
-  /// 🔹 Savatga mahsulot qo‘shish
-  Future<void> addProduct(int productId, int sizeId, {int quantity = 1}) async {
-    try {
-      final request = AddCartItemRequest(
-        productId: productId,
-        sizeId: sizeId,
-        quantity: quantity,
-      );
-      final cart = await repository.addCartItem(request);
-      emit(CartState(cart: cart));
-    } catch (e) {
-      emit(CartState(error: e.toString(), cart: state.cart));
-    }
+  /// Item qo‘shish
+  Future<void> addItem({required int productId, required int sizeId}) async {
+    final result = await _cartRepo.addItem(productId: productId, sizeId: sizeId);
+
+    result.fold(
+          (error) => emit(state.copyWith(errorMessage: error.toString())),
+          (success) => fetchCartItems(), // qo‘shilgandan keyin yangilash
+    );
   }
 
-  /// 🔹 Savatdan mahsulotni o‘chirish
-  Future<void> deleteCartItem(int id) async {
-    try {
-      await repository.deleteCartItem(id);
-      await loadCart(); // qaytadan savatni yangilaymiz
-    } catch (e) {
-      emit(CartState(error: e.toString(), cart: state.cart));
-    }
+  /// Item o‘chirish
+  Future<void> removeItem({required int id}) async {
+    final result = await _cartRepo.deleteItem(id: id);
+
+    result.fold(
+          (error) => emit(state.copyWith(errorMessage: error.toString())),
+          (success) => fetchCartItems(), // o‘chirilgandan keyin yangilash
+    );
   }
 }

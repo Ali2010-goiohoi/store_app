@@ -25,22 +25,22 @@ class CustomPasswordField extends StatefulWidget {
 }
 
 class _CustomPasswordFieldState extends State<CustomPasswordField> {
-  bool pass = false;
+  bool obscure = true; // 🔒 default parol yashirin bo‘ladi
 
   @override
-  Widget build(BuildContext _context) {
+  Widget build(BuildContext context) {
     return Column(
-      spacing: 10,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           widget.title,
           style: AppStyles.w500s16.copyWith(height: 0.3),
         ),
+        SizedBox(height: 10.h),
         TextFormField(
           validator: widget.validator,
-          autovalidateMode: AutovalidateMode.always,
-          obscureText: pass,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          obscureText: obscure,
           style: AppStyles.w500s16,
           controller: widget.controller,
           decoration: InputDecoration(
@@ -66,17 +66,24 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
               borderSide: BorderSide(color: widget.success ? AppColors.succes : AppColors.black),
             ),
             hintText: widget.hint,
-            hintStyle: AppStyles.w400s16.copyWith(color: AppColors.black.withValues(alpha: 0.5)),
+            hintStyle: AppStyles.w400s16.copyWith(
+              color: AppColors.black.withValues(alpha: 0.5),
+            ),
             suffixIcon: IconButton(
               onPressed: () {
-                pass = !pass;
-                setState(() {});
+                setState(() => obscure = !obscure);
               },
               icon: widget.success
-                  ? pass
-                        ? SvgPicture.asset(AppSvgs.eye)
-                        : SvgPicture.asset(AppSvgs.eyeOff)
-                  : SvgPicture.asset(AppSvgs.warningCircle),
+                  ? SvgPicture.asset(
+                obscure ? AppSvgs.eyeOff : AppSvgs.eye,
+                width: 20.w,
+                height: 20.h,
+              )
+                  : SvgPicture.asset(
+                AppSvgs.warningCircle,
+                width: 20.w,
+                height: 20.h,
+              ),
             ),
           ),
         ),

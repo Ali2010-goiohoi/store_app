@@ -10,22 +10,28 @@ class LikeCubit extends Cubit<LikeState> {
 
   final UserRepositories _userRepo;
 
-  void saveLike({required int id, required VoidCallback? onSuccess}) async {
+  void saveLike({required int id, VoidCallback? onSuccess}) async {
     var data = await _userRepo.save(id: id);
     data.fold(
           (error) => emit(state.copyWith(errorSave: error.toString())),
           (success) {
-        if (onSuccess != null) onSuccess();
+        final updated = Map<int, bool>.from(state.likedProducts);
+        updated[id] = true;
+        emit(state.copyWith(likedProducts: updated));
+        onSuccess?.call();
       },
     );
   }
 
-  void unsaveLike({required int id, required VoidCallback? onSuccess}) async {
+  void unsaveLike({required int id, VoidCallback? onSuccess}) async {
     var data = await _userRepo.unsave(id: id);
     data.fold(
           (error) => emit(state.copyWith(errorUnsave: error.toString())),
           (success) {
-        if (onSuccess != null) onSuccess();
+        final updated = Map<int, bool>.from(state.likedProducts);
+        updated[id] = false;
+        emit(state.copyWith(likedProducts: updated));
+        onSuccess?.call();
       },
     );
   }

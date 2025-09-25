@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:store_app_flutter/core/router/routers.dart';
+import '../../data/repositories/cart_repository.dart';
 import '../../features/account/pages/account_page.dart';
 import '../../features/cart/pages/cart_page.dart';
 import '../../features/common/managers/cart_cubit.dart';
@@ -93,17 +94,17 @@ final router = GoRouter(
     GoRoute(
       path: Routers.cart,
       builder: (context, state) => BlocProvider(
-        create: (context) => CartCubit(repository: context.read())..loadCart(),
-        child: CartPage(),
+        create: (context) => MyCartCubit(cartRepo: context.read<CartRepository>())..fetchCartItems(),
+        child: const CartPage(),
       ),
     ),
-
     GoRoute(
       path: Routers.notifications,
       builder: (context, state) => NotificationsPage(index: (state.extra as Map)["index"]),
     ),
     GoRoute(
       path: Routers.productDetail,
+      name: Routers.productDetail,
       builder: (context, state) {
         final id = (state.extra as Map)["id"];
         return BlocProvider(

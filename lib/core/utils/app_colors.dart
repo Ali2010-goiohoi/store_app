@@ -9,4 +9,7 @@ class AppColors {
   static const error = Color(0xFFec1010);
   static const succes = Color(0xFF0c9409);
   static const blue = Color(0xFF1877f2);
+  static const deviGrey =Color(0xFFE6E6E6);
+  static const onGrey =Color(0xFF808080);
+
 }
