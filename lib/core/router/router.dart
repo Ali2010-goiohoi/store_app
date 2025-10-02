@@ -3,6 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:store_app_flutter/core/router/routers.dart';
 import '../../data/repositories/cart_repository.dart';
 import '../../features/account/pages/account_page.dart';
+import '../../features/account/pages/address_page.dart';
+import '../../features/account/pages/details_page.dart';
+import '../../features/account/pages/faqs_page.dart';
+import '../../features/account/pages/help_page.dart';
+import '../../features/account/pages/notifications_detail_page.dart';
+import '../../features/account/pages/orders_page.dart';
+import '../../features/account/pages/payment_page.dart';
 import '../../features/cart/pages/cart_page.dart';
 import '../../features/common/managers/cart_cubit.dart';
 import '../../features/forgot_password/managers/forgot_password_cubit.dart';
@@ -112,6 +119,34 @@ final router = GoRouter(
           child: ProductDetailPage(),
         );
       },
+    ),
+    GoRoute(
+      path: Routers.orders,
+      builder: (context, state) =>  OrdersPage(),
+    ),
+    GoRoute(
+      path: Routers.details,
+      builder: (context, state) =>  DetailsPage(),
+    ),
+    GoRoute(
+      path: Routers.address,
+      builder: (context, state) => const AddressPage(),
+    ),
+    GoRoute(
+      path: Routers.payment,
+      builder: (context, state) => const PaymentPage(),
+    ),
+    GoRoute(
+      path: Routers.notificationsDetail,
+      builder: (context, state) => const NotificationsPageDetail(),
+    ),
+    GoRoute(
+      path: Routers.faqs,
+      builder: (context, state) =>  FAQsPage(),
+    ),
+    GoRoute(
+      path: Routers.help,
+      builder: (context, state) => const HelpPage(),
     ),
   ],
 );

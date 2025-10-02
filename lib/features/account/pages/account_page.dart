@@ -39,7 +39,7 @@ class AccountPage extends StatelessWidget {
           _buildItem(context,
               icon: AppSvgs.bell,
               text: "Notifications",
-              route: Routers.notifications),
+              route: Routers.notificationsDetail),
           _customDivider(),
           _buildItem(context,
               icon: AppSvgs.question, text: "FAQs", route: Routers.faqs),
@@ -58,7 +58,6 @@ class AccountPage extends StatelessWidget {
                 context: context,
                 builder: (_) => const LogoutDialog(),
               );
-
               if (result == true) {
                 context.go(Routers.login);
               }

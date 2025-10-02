@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import '../../../core/utils/app_svg.dart';
 import '../../common/widgets/custom_app_bar.dart';
 import '../../common/widgets/custom_bottom_nav_bar.dart';

@@ -6,7 +6,7 @@ class AppSvgs {
   static const backArrow = "assets/icons/back_arrow.svg";
   static const bag = "assets/icons/Bag.svg";
   static const bell = "assets/icons/Bell.svg";
-  static const go = "assets/icons/go.png";
+  static const  go = "assets/icons/go.svg";
   static const bellDuotone = "assets/icons/Bell-duotone.svg";
   static const box = "assets/icons/Box.svg";
   static const boxDuotone = "assets/icons/Box-duotone.svg";
@@ -44,6 +44,7 @@ class AppSvgs {
   static const mic = "assets/icons/Mic.svg";
   static const minus = "assets/icons/Minus.svg";
   static const phone = "assets/icons/Phone.svg";
+  static const tepa = "assets/icons/tepa.svg";
   static const plus = "assets/icons/Plus.svg";
   static const question = "assets/icons/Question.svg";
   static const riMastercardFill = "assets/icons/ri_mastercard-fill.svg";

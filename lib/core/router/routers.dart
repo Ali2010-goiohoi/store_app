@@ -17,6 +17,7 @@ class Routers {
   static const account = "/account";
 
   static const notifications = "/notifications";
+  static const notificationsDetail = "/notificationsDetail";
   static const productDetail = "/product-detail";
   static const orders = "/orders";
   static const details = "/details";
