@@ -11,5 +11,6 @@ class AppColors {
   static const blue = Color(0xFF1877f2);
   static const deviGrey =Color(0xFFE6E6E6);
   static const onGrey =Color(0xFF808080);
+  static const Color primary = Color(0xFFFD5D69);
 
 }

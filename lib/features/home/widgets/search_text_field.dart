@@ -4,9 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_style.dart';
 import '../../../core/utils/app_svg.dart';
+import '../pages/search_page.dart';
 
-class search_text_field extends StatelessWidget {
-  const search_text_field({
+class SearchTextField extends StatelessWidget {
+  const SearchTextField({
     super.key,
     required this.controller,
   });
@@ -19,6 +20,7 @@ class search_text_field extends StatelessWidget {
       controller: controller,
       style: AppStyles.w500s16,
       cursorColor: AppColors.black,
+      readOnly: true, // ❗️ Fokus olayotganda yozib bo‘lmaydi, faqat search page ochiladi
       decoration: InputDecoration(
         contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
         constraints: BoxConstraints(
@@ -46,6 +48,12 @@ class search_text_field extends StatelessWidget {
           icon: SvgPicture.asset(AppSvgs.mic),
         ),
       ),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SearchPage()),
+        );
+      },
     );
   }
 }

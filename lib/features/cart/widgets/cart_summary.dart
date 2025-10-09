@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/router/routers.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_svg.dart';
 import '../../../data/models/cart/cart_model.dart';
@@ -46,6 +48,7 @@ class CartSummary extends StatelessWidget {
                 ),
               ),
               onPressed: () {
+                context.pushNamed(Routers.checkout, extra: cart);
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

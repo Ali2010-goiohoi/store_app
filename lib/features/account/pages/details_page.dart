@@ -69,7 +69,6 @@ class _DetailsPageState extends State<DetailsPage> {
                 ),
               ),
               const SizedBox(height: 16),
-
               GenderDropdown(
                 value: gender,
                 onChanged: (value) {

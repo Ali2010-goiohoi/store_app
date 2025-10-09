@@ -35,7 +35,7 @@ class HomeAppBarBottom extends StatelessWidget implements PreferredSizeWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                search_text_field(controller: searchController),
+                SearchTextField(controller: searchController),
                 Ink(
                   decoration: ShapeDecoration(
                     color: AppColors.black,

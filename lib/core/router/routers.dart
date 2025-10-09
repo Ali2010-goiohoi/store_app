@@ -13,6 +13,7 @@ class Routers {
   static const search = "/search";
   static const saved = "/saved";
   static const card = "/card";
+  static const checkout = "/checkout";
   static const cart = "/cart";
   static const account = "/account";
 
@@ -21,7 +22,8 @@ class Routers {
   static const productDetail = "/product-detail";
   static const orders = "/orders";
   static const details = "/details";
-  static const address = "/address";
+  static const  address = '/address';
+  static const  addAddress = '/addAddress';
   static const payment = "/payment";
   static const faqs = "/faqs";
   static const help = "/help";

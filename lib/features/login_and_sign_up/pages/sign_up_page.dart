@@ -50,174 +50,182 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      body: Padding(
-        padding: EdgeInsets.fromLTRB(24.w, 59.h, 25.w, 31.h),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 24.h,
-          children: [
-            Column(
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(24.w, 59.h, 25.w, 31.h),
+          child: SingleChildScrollView(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 8.h,
+              spacing: 24.h,
               children: [
-                Text("Create an account", style: AppStyles.w500s32),
-                Text("Let’s create your account.", style: AppStyles.w400s16),
-              ],
-            ),
-            Form(
-              key: formKey,
-              autovalidateMode: AutovalidateMode.always,
-              child: Column(
-                spacing: 16.h,
-                children: [
-                  // FULL NAME
-                  CustomTextField(
-                    controller: fullNameController,
-                    title: "Full Name",
-                    hint: "Enter your full name",
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        _updateState(() => fullNameValid = false);
-                        return "Full name should not be empty";
-                      }
-                      if (value.length <= 10) {
-                        _updateState(() => fullNameValid = false);
-                        return "Must be at least 10 characters long";
-                      }
-                      if (!value.trim().contains(" ")) {
-                        _updateState(() => fullNameValid = false);
-                        return "There must be a space between first name and last name";
-                      }
-                      _updateState(() => fullNameValid = true);
-                      return null;
-                    },
-                    success: fullNameValid,
-                  ),
-
-                  // EMAIL
-                  CustomTextField(
-                    controller: emailController,
-                    title: "Email",
-                    hint: "Enter your email address",
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        _updateState(() => emailValid = false);
-                        return "Email should not be empty";
-                      }
-                      if (!value.endsWith("@gmail.com")) {
-                        _updateState(() => emailValid = false);
-                        return "should end with @gmail.com";
-                      }
-                      _updateState(() => emailValid = true);
-                      return null;
-                    },
-                    success: emailValid,
-                  ),
-
-                  // PASSWORD
-                  CustomPasswordField(
-                    controller: passwordController,
-                    title: "Password",
-                    hint: "Enter your password",
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        _updateState(() => passwordValid = false);
-                        return "Password should not be empty";
-                      }
-                      if (value.length <= 5) {
-                        _updateState(() => passwordValid = false);
-                        return "Must be at least 6 characters long";
-                      }
-                      _updateState(() => passwordValid = true);
-                      return null;
-                    },
-                    success: passwordValid,
-                  ),
-                ],
-              ),
-            ),
-            RichTextSignUp(),
-            TextButtonPopular(
-              title: "Create an Account",
-              onPressed: fullNameValid && emailValid && passwordValid
-                  ? () {
-                context.read<SignUpCubit>().fetchSignUp(
-                  authModel: SignUpModel(
-                    fullName: fullNameController.text,
-                    email: emailController.text,
-                    password: passwordController.text,
-                  ),
-                  onError: () {
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(SnackBar(content: Text("Error")));
-                  },
-                  onSuccess: () {
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(SnackBar(content: Text("Success")));
-                  },
-                );
-              }
-                  : null,
-            ),
-            Row(
-              children: const [
-                Expanded(
-                  child: Divider(
-                    thickness: 2,
-                    color: AppColors.grey,
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    "OR",
-                    style: AppStyles.w400s14,
-                  ),
-                ),
-                Expanded(
-                  child: Divider(
-                    thickness: 2,
-                    color: AppColors.grey,
-                  ),
-                ),
-              ],
-            ),
-            CustomTextIconButton(
-              icon: AppSvgs.logosGoogleIcon,
-              color: Colors.transparent,
-              title: "Sign Up with Google",
-            ),
-            CustomTextIconButton(
-              icon: AppSvgs.logosFacebook,
-              color: AppColors.blue,
-              rColor: AppColors.white,
-              title: "Sign Up with Facebook",
-            ),
-            Spacer(),
-            Center(
-              child: RichText(
-                text: TextSpan(
-                  style: AppStyles.w400s14,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8.h,
                   children: [
-                    TextSpan(
-                      text: "Already have an account? ",
-                      style: AppStyles.w400s14,
-                    ),
-                    TextSpan(
-                      text: "Log In",
-                      style: AppStyles.w500s14,
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          context.go(Routers.login);
+                    Text("Create an account", style: AppStyles.w500s32),
+                    Text("Let’s create your account.", style: AppStyles.w400s16),
+                  ],
+                ),
+                Form(
+                  key: formKey,
+                  autovalidateMode: AutovalidateMode.always,
+                  child: Column(
+                    spacing: 16.h,
+                    children: [
+                      // FULL NAME
+                      CustomTextField(
+                        controller: fullNameController,
+                        title: "Full Name",
+                        hint: "Enter your full name",
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            _updateState(() => fullNameValid = false);
+                            return "Full name should not be empty";
+                          }
+                          if (value.length <= 10) {
+                            _updateState(() => fullNameValid = false);
+                            return "Must be at least 10 characters long";
+                          }
+                          if (!value.trim().contains(" ")) {
+                            _updateState(() => fullNameValid = false);
+                            return "There must be a space between first name and last name";
+                          }
+                          _updateState(() => fullNameValid = true);
+                          return null;
                         },
+                        success: fullNameValid,
+                      ),
+
+                      // EMAIL
+                      CustomTextField(
+                        controller: emailController,
+                        title: "Email",
+                        hint: "Enter your email address",
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            _updateState(() => emailValid = false);
+                            return "Email should not be empty";
+                          }
+                          if (!value.endsWith("@gmail.com")) {
+                            _updateState(() => emailValid = false);
+                            return "should end with @gmail.com";
+                          }
+                          _updateState(() => emailValid = true);
+                          return null;
+                        },
+                        success: emailValid,
+                      ),
+
+                      // PASSWORD
+                      CustomPasswordField(
+                        controller: passwordController,
+                        title: "Password",
+                        hint: "Enter your password",
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            _updateState(() => passwordValid = false);
+                            return "Password should not be empty";
+                          }
+                          if (value.length <= 5) {
+                            _updateState(() => passwordValid = false);
+                            return "Must be at least 6 characters long";
+                          }
+                          _updateState(() => passwordValid = true);
+                          return null;
+                        },
+                        success: passwordValid,
+                      ),
+                    ],
+                  ),
+                ),
+                RichTextSignUp(),
+                TextButtonPopular(
+                  title: "Create an Account",
+                  onPressed: fullNameValid && emailValid && passwordValid
+                      ? () {
+                    context.read<SignUpCubit>().fetchSignUp(
+                      authModel: SignUpModel(
+                        fullName: fullNameController.text,
+                        email: emailController.text,
+                        password: passwordController.text,
+                      ),
+                      onError: () {
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(
+                          const SnackBar(content: Text("Error")),
+                        );
+                      },
+                      onSuccess: () {
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(
+                          const SnackBar(content: Text("Success")),
+                        );
+                      },
+                    );
+                  }
+                      : null,
+                ),
+                Row(
+                  children: const [
+                    Expanded(
+                      child: Divider(
+                        thickness: 2,
+                        color: AppColors.grey,
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(
+                        "OR",
+                        style: AppStyles.w400s14,
+                      ),
+                    ),
+                    Expanded(
+                      child: Divider(
+                        thickness: 2,
+                        color: AppColors.grey,
+                      ),
                     ),
                   ],
                 ),
-              ),
+                CustomTextIconButton(
+                  icon: AppSvgs.logosGoogleIcon,
+                  color: Colors.transparent,
+                  title: "Sign Up with Google",
+                ),
+                CustomTextIconButton(
+                  icon: AppSvgs.logosFacebook,
+                  color: AppColors.blue,
+                  rColor: AppColors.white,
+                  title: "Sign Up with Facebook",
+                ),
+                SizedBox(height: 30.h),
+                Center(
+                  child: RichText(
+                    text: TextSpan(
+                      style: AppStyles.w400s14,
+                      children: [
+                        const TextSpan(
+                          text: "Already have an account? ",
+                          style: AppStyles.w400s14,
+                        ),
+                        TextSpan(
+                          text: "Log In",
+                          style: AppStyles.w500s14,
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              context.go(Routers.login);
+                            },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
